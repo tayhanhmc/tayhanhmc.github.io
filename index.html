@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TT-GNN Visualizer · Tay Han</title>
+    <meta
+      name="description"
+      content="TT-GNN Visualizer: an interactive web app that teaches how graph neural networks operate on analog circuits."
+    />
+    <style>
+      body {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+        font: 1.05rem/1.6 Georgia, 'Times New Roman', serif;
+        color: #111;
+        background: #fff;
+      }
+      h1 {
+        margin-bottom: 0.25rem;
+        line-height: 1.2;
+      }
+      h2 {
+        margin-top: 2.5rem;
+      }
+      .byline {
+        margin-top: 0;
+        color: #555;
+      }
+      .video {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        border: 1px solid #999;
+      }
+      .video iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .video p {
+        margin: 0;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        color: #555;
+      }
+      .app-link {
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TT-GNN Visualizer</h1>
+    <p class="byline">
+      Tay Han · Final project for AI-Amplified Prototyping, Harvey Mudd College, Fall 2026
+    </p>
+
+    <p>
+      An interactive web app that teaches how graph neural networks (GNNs) work on analog
+      circuits. You pick or draw a circuit, watch it become a graph, and step through one
+      round of message passing with the real numbers. A last chapter shows how the same
+      network runs on Tenstorrent's Blackhole chip.
+    </p>
+
+    <p class="app-link">
+      <a href="https://tt-gnnv-production.up.railway.app">Open the live app</a>
+    </p>
+
+    <h2>Demo video</h2>
+    <!--
+      When the video is on YouTube, replace the <p> below with this, putting the video's
+      id in place of VIDEO_ID:
+
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+        title="TT-GNN Visualizer demo"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    -->
+    <div class="video">
+      <p>Demo video coming soon.</p>
+    </div>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Turns a circuit, from a schematic you draw or a netlist you paste, into a graph of devices and nets.</li>
+      <li>Walks through features, messages, aggregation, update and readout, one step at a time, computed by a GNN engine written for the app.</li>
+      <li>Shows what these networks are used for in circuit design, such as recognising sub-circuits and predicting parasitics.</li>
+      <li>Answers questions about the step you are on with a built-in tutor.</li>
+      <li>Explains how the layer runs on the Blackhole chip, from its cores to the kernels written for it.</li>
+    </ul>
+
+    <h2>How it was built</h2>
+    <p>
+      React and TypeScript in the browser, a Hono server on Node with Postgres, deployed on
+      Railway. It was built with Claude Code, with every change merged through a reviewed
+      pull request.
+    </p>
+  </body>
+</html>
