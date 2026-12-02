@@ -6,86 +6,296 @@
     <title>TT-GNN Visualizer · Tay Han</title>
     <meta
       name="description"
-      content="TT-GNN Visualizer: an interactive web app that teaches how graph neural networks operate on analog circuits."
+      content="TT-GNN Visualizer: see how a graph neural network reads an analog circuit, one step at a time, with the real numbers."
     />
-    <style>
-      body {
-        max-width: 40rem;
-        margin: 0 auto;
-        padding: 2rem 1rem 4rem;
-        font: 1.05rem/1.6 Georgia, 'Times New Roman', serif;
-        color: #111;
-        background: #fff;
-      }
-      h1 {
-        margin-bottom: 0.25rem;
-        line-height: 1.2;
-      }
-      h2 {
-        margin-top: 2.5rem;
-      }
-      .byline {
-        margin-top: 0;
-        color: #555;
-      }
-      .video {
-        aspect-ratio: 16 / 9;
-        width: 100%;
-        border: 1px solid #999;
-      }
-      .video iframe {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 0;
-      }
-      .app-link {
-        font-size: 1.2rem;
-      }
-    </style>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>TT-GNN Visualizer</h1>
-    <p class="byline">
-      Tay Han · Final project for AI-Amplified Prototyping, Harvey Mudd College, Fall 2026
-    </p>
+    <header>
+      <h1>TT-GNN Visualizer</h1>
+      <p class="pitch">
+        See how a graph neural network reads an analog circuit, one step at a time, with the
+        real numbers. For circuit engineers who have never looked inside one.
+      </p>
+      <p>
+        <a class="button" href="https://tt-gnnv-production.up.railway.app">Open the live app</a>
+      </p>
+    </header>
 
-    <p>
-      An interactive web app that teaches how graph neural networks (GNNs) work on analog
-      circuits. You pick or draw a circuit, watch it become a graph, and step through one
-      round of message passing with the real numbers. A last chapter shows how the same
-      network runs on Tenstorrent's Blackhole chip.
-    </p>
+    <main>
+      <section>
+        <h2>Demo video</h2>
+        <div class="video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/Zzv-TRsOqp0"
+            title="TT-GNN Visualizer demo"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p><a href="https://youtu.be/Zzv-TRsOqp0">Watch the demo on YouTube</a></p>
+      </section>
 
-    <p class="app-link">
-      <a href="https://tt-gnnv-production.up.railway.app">Open the live app</a>
-    </p>
+      <section>
+        <h2>The problem</h2>
+        <p>
+          Graph neural networks (GNNs) are now used on analog circuits: to recognise
+          sub-circuits, to find device pairs that must be matched, to predict parasitics before
+          layout, to size transistors. Circuit engineers know circuits and linear algebra, but
+          most have never implemented a GNN. The usual explanation is a generic drawing of
+          circles and arrows, so an engineer cannot see how their own schematic becomes a graph,
+          or what each step actually computes.
+        </p>
+        <p>
+          <strong>Point of view:</strong> a circuit engineer who knows circuits and linear
+          algebra, but has never implemented a GNN, needs to see exactly how their own circuit
+          becomes a graph and what each message-passing step computes.
+        </p>
+        <!-- Quotes from the engineers I talked to go here. -->
+      </section>
 
-    <h2>Demo video</h2>
-    <div class="video">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/Zzv-TRsOqp0"
-        title="TT-GNN Visualizer demo"
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen
-      ></iframe>
-    </div>
-    <p><a href="https://youtu.be/Zzv-TRsOqp0">Watch the demo on YouTube</a></p>
+      <section>
+        <h2>How it works</h2>
+        <figure>
+          <img
+            src="images/flatten.webp"
+            width="1280"
+            height="800"
+            loading="lazy"
+            alt="The Flatten step for a five-transistor OTA: the schematic on the left, the same circuit as a graph of square device nodes and round net nodes in the middle, joined by edges coloured by terminal, and a panel counting 5 device nodes, 8 net nodes and 20 edges."
+          />
+          <figcaption>
+            You pick a built-in circuit, draw one in the schematic editor, or paste a SPICE
+            netlist. The app turns it into a graph: each device and each net becomes a node, and
+            each device terminal becomes an edge.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="images/aggregate.webp"
+            width="1280"
+            height="800"
+            loading="lazy"
+            alt="The Aggregate step: a 3D stack of the schematic, the graph and the next layer, with net N1 highlighted, beside a table titled Messages into N1 listing the four messages from M1, M3 and M4, their sum, and their mean of 0.25 and 0.75."
+          />
+          <figcaption>
+            Then one GNN layer runs, step by step: Message, Aggregate, Update. A table beside the
+            picture shows the real numbers, so every value on screen can be followed by hand.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="images/tutor.webp"
+            width="1280"
+            height="800"
+            loading="lazy"
+            alt="The Claude Tutor panel open on the Aggregate step. The question 'Why does N1 get four messages?' is answered with an explanation that four device terminals connect to N1: M1's drain, M3's drain, M3's gate and M4's gate."
+          />
+          <figcaption>
+            When a step is unclear, you ask the Claude Tutor in your own words. It is a large
+            language model (Claude), and it answers about your circuit and the numbers on the
+            step you are on. Written help cannot do that, because every learner brings a
+            different circuit and a different question. The model is called only when you press
+            Send, and the app says so plainly if it cannot answer.
+          </figcaption>
+        </figure>
+        <p>
+          A last chapter, GNN on Blackhole, shows how the same layer runs on Tenstorrent's
+          Blackhole chip, with kernels written for this project.
+        </p>
+      </section>
 
-    <h2>What it does</h2>
-    <ul>
-      <li>Turns a circuit, from a schematic you draw or a netlist you paste, into a graph of devices and nets.</li>
-      <li>Walks through features, messages, aggregation, update and readout, one step at a time, computed by a GNN engine written for the app.</li>
-      <li>Shows what these networks are used for in circuit design, such as recognising sub-circuits and predicting parasitics.</li>
-      <li>Answers questions about the step you are on with a built-in tutor.</li>
-      <li>Explains how the layer runs on the Blackhole chip, from its cores to the kernels written for it.</li>
-    </ul>
+      <section>
+        <h2>How it got here</h2>
+        <figure class="narrow">
+          <img
+            src="images/process-directions.webp"
+            width="666"
+            height="1253"
+            loading="lazy"
+            alt="A design board with three prototype directions for the Aggregate step, each shown at desktop and phone size: A, Instrument, dark; B, Paper and instrument, a light page around a dark graph; C, Axonometric, layers drawn in 3D on white."
+          />
+          <figcaption>
+            Before writing app code, I asked Claude to generate prototypes of the design choices.
+            These are three visual directions: Instrument, Paper and instrument, and
+            Axonometric.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="images/process-graph-and-matrix.webp"
+            width="1400"
+            height="966"
+            loading="lazy"
+            alt="The Graph and Matrix prototype: the 5T OTA graph on the left with node N1 circled, and on the right the normalised adjacency matrix, the feature matrix and the weight matrix, with row N1 highlighted."
+          />
+          <figcaption>
+            A "Graph and Matrix" prototype: the same step as a picture and as numbers.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="images/process-walkthrough.webp"
+            width="1400"
+            height="838"
+            loading="lazy"
+            alt="A walkthrough prototype on its last step, Use: a 3D stack of schematic, graph and layer, and a list of applications such as sub-circuit recognition, symmetry constraints and pre-layout parasitics."
+          />
+          <figcaption>
+            A walkthrough prototype from schematic to use. The prototypes led me to add the
+            Flatten, Features and Use steps to the design.
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="images/process-blackhole.webp"
+            width="1400"
+            height="966"
+            loading="lazy"
+            alt="An early GNN on Blackhole prototype: the chip's grid of cores, a diagram of one Tensix core, and the stages of one layer from Read to Write."
+          />
+          <figcaption>Early ideation for the GNN on Blackhole chapter.</figcaption>
+        </figure>
 
-    <h2>How it was built</h2>
-    <p>
-      React and TypeScript in the browser, a Hono server on Node with Postgres, deployed on
-      Railway. It was built with Claude Code, with every change merged through a reviewed
-      pull request.
-    </p>
+        <p>
+          A review that changed something. Reading my first Blackhole chapter the way a newcomer
+          would, I found a wall of numbers that taught very little. I rebuilt it as an
+          eight-step lesson: the chip, one core, the kernels, and one tile of data moving through
+          them, with only a few numbers, each one explained.
+        </p>
+        <div class="pair">
+          <figure>
+            <img
+              src="images/blackhole-before.webp"
+              width="1440"
+              height="900"
+              loading="lazy"
+              alt="Before: the first GNN on Blackhole chapter, with timing bars, two dense slot tables and long paragraphs of technical notes."
+            />
+            <figcaption>Before: the first chapter.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="images/blackhole-after.webp"
+              width="1280"
+              height="800"
+              loading="lazy"
+              alt="After: the rebuilt chapter's first step, The chip, with the grid of cores on the left and a few short paragraphs explaining it on the right, with Back and Next buttons."
+            />
+            <figcaption>After: the first step of the eight-step lesson.</figcaption>
+          </figure>
+        </div>
+
+        <figure>
+          <img
+            src="images/shipped-use.webp"
+            width="1280"
+            height="800"
+            loading="lazy"
+            alt="The shipped app on the Use step for the 5T OTA: the 3D stack with matched device pairs joined by arcs, and the list of applications with Symmetry constraints selected."
+          />
+          <figcaption>The version that shipped.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>How it's built</h2>
+        <ul>
+          <li>
+            <strong>Client:</strong> React and TypeScript, built with Vite; three.js draws the 3D
+            stack.
+          </li>
+          <li>
+            <strong>Server:</strong> Hono on Node, with a Postgres database for saved circuits,
+            share links and cached tutor answers. One Docker image, deployed on Railway.
+          </li>
+          <li>
+            <strong>New API:</strong> the server uses the GitHub API to import example netlists
+            from the open-source
+            <a href="https://github.com/ALIGN-analoglayout/ALIGN-public">ALIGN-public</a> project.
+          </li>
+          <li>
+            <strong>LLM:</strong> the tutor calls Claude from the server, only when a learner
+            asks a question.
+          </li>
+          <li>
+            <strong>Chip:</strong> the Blackhole kernels are C++ written on Tenstorrent's
+            TT-Metalium and run on a Blackhole p100a card; the app shows the recorded results.
+          </li>
+        </ul>
+        <p>
+          I built it with Claude Code, an AI coding agent. I wrote the plans and the project
+          rules; the agent wrote the code on branches, and every change landed through a pull
+          request that I reviewed, behind automated tests and lint checks. 116 pull requests so
+          far.
+        </p>
+        <figure class="diagram">
+          <svg
+            viewBox="0 0 360 250"
+            role="img"
+            aria-labelledby="diagram-title diagram-desc"
+            font-family="Georgia, 'Times New Roman', serif"
+            text-anchor="middle"
+          >
+            <title id="diagram-title">How the parts connect</title>
+            <desc id="diagram-desc">
+              The browser, running React and three.js, talks to the server, Hono on Node. The
+              server reads and writes a Postgres database, calls the GitHub API for example
+              circuits, and calls Claude for the tutor.
+            </desc>
+            <defs>
+              <marker
+                id="arrow"
+                viewBox="0 0 10 10"
+                refX="9"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M0 0 L10 5 L0 10 z" fill="#111" />
+              </marker>
+            </defs>
+            <g fill="none" stroke="#111" stroke-width="1.5">
+              <rect x="90" y="10" width="180" height="50" />
+              <rect x="90" y="100" width="180" height="50" />
+              <rect x="5" y="190" width="110" height="55" />
+              <rect x="125" y="190" width="110" height="55" />
+              <rect x="245" y="190" width="110" height="55" />
+              <line x1="180" y1="62" x2="180" y2="98" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+              <line x1="150" y1="152" x2="60" y2="188" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+              <line x1="180" y1="152" x2="180" y2="188" marker-end="url(#arrow)" />
+              <line x1="210" y1="152" x2="300" y2="188" marker-end="url(#arrow)" />
+            </g>
+            <g fill="#111">
+              <text x="180" y="32" font-size="16" font-weight="bold">Browser</text>
+              <text x="180" y="51" font-size="13">React, three.js</text>
+              <text x="180" y="122" font-size="16" font-weight="bold">Server</text>
+              <text x="180" y="141" font-size="13">Hono on Node</text>
+              <text x="60" y="214" font-size="15" font-weight="bold">Postgres</text>
+              <text x="60" y="233" font-size="13">database</text>
+              <text x="180" y="214" font-size="15" font-weight="bold">GitHub API</text>
+              <text x="180" y="233" font-size="13">example circuits</text>
+              <text x="300" y="214" font-size="15" font-weight="bold">Claude</text>
+              <text x="300" y="233" font-size="13">tutor</text>
+            </g>
+          </svg>
+          <figcaption>
+            The browser talks to the server; the server keeps data in Postgres and calls GitHub
+            and Claude.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>About</h2>
+        <p>
+          Tay Han. I built TT-GNN Visualizer as my final project for AI-Amplified Prototyping at
+          Harvey Mudd College, Fall 2026. The app's repository is private.
+        </p>
+        <p><a href="https://github.com/tayhanhmc">GitHub</a></p>
+      </section>
+    </main>
   </body>
 </html>
