@@ -16,7 +16,7 @@
       <h1>TT-GNN Visualizer</h1>
       <p class="pitch">
         See how a graph neural network reads an analog circuit, one step at a time, with the
-        real numbers. For circuit engineers who have never looked inside one.
+        real numbers. For engineers who know circuits or neural networks, but not both.
       </p>
       <p>
         <a class="button" href="https://tt-gnnv-production.up.railway.app">Open the live app</a>
@@ -42,17 +42,24 @@
         <p>
           Graph neural networks (GNNs) are now used on analog circuits: to recognise
           sub-circuits, to find device pairs that must be matched, to predict parasitics before
-          layout, to size transistors. Circuit engineers know circuits and linear algebra, but
-          most have never implemented a GNN. The usual explanation is a generic drawing of
-          circles and arrows, so an engineer cannot see how their own schematic becomes a graph,
-          or what each step actually computes.
+          layout, to size transistors. Few engineers know both sides. A circuit engineer knows
+          circuits and linear algebra but has never implemented a GNN, and a software engineer
+          knows neural networks but not what a current mirror is. The usual explanation is a
+          generic drawing of circles and arrows, so neither can see how a real schematic
+          becomes a graph, or what each step actually computes.
         </p>
         <p>
-          <strong>Point of view:</strong> a circuit engineer who knows circuits and linear
-          algebra, but has never implemented a GNN, needs to see exactly how their own circuit
-          becomes a graph and what each message-passing step computes.
+          <strong>Point of view:</strong> an engineer who knows circuits or neural networks,
+          but not both, needs to see exactly how a circuit becomes a graph, what each
+          message-passing step computes, and what the result is used for.
         </p>
-        <!-- Quotes from the engineers I talked to go here. -->
+        <p>
+          I showed the app to four engineers I work with: one circuit engineer and three
+          software engineers. They asked specific questions about graph neural networks
+          themselves and about each step, and most of all about the last step, where the
+          graph is put to use. After that I reworked that step's animations and added
+          explanations between the steps.
+        </p>
       </section>
 
       <section>
@@ -158,6 +165,13 @@
           <figcaption>Early ideation for the GNN on Blackhole chapter.</figcaption>
         </figure>
 
+        <p>
+          Tests that changed something. The four engineers asked most about the last step, so
+          I reworked its animations and added explanations. At the design review, my group
+          liked the animations and found the buttons at the top a little confusing, which I
+          fixed. My pod found that Back was stuck on the first page of a step; that is fixed
+          too.
+        </p>
         <p>
           A review that changed something. Reading my first Blackhole chapter the way a newcomer
           would, I found a wall of numbers that taught very little. I rebuilt it as an
